@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mundo Endoorfina</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
+  <meta name="theme-color" content="#0a0a0c">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background-color: #0a0a0c; color: #ffffff; font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-20 select-none">
+
+  <!-- HEADER OFICIAL MUNDO ENDOORFINA -->
+  <header class="w-full max-w-md mx-auto pt-6 pb-2 text-center flex flex-col items-center">
+    <span class="text-[10px] tracking-[0.25em] uppercase font-black text-[#84cc16]">PROJETO</span>
+    <div class="flex items-center text-3xl font-black italic tracking-tighter text-white mt-0.5">
+      <span>end</span>
+      <span class="inline-flex items-center justify-center relative w-11 h-6 mx-1">
+        <svg viewBox="0 0 100 50" class="w-full h-full drop-shadow-[0_0_12px_rgba(132,204,22,0.5)]" fill="none">
+          <path d="M 30,25 C 30,12 10,12 10,25 C 10,38 30,38 50,25" stroke="#84cc16" stroke-width="12" stroke-linecap="round"/>
+          <path d="M 50,25 C 70,12 90,12 90,25 C 90,38 70,38 70,25 C 70,12 50,25 50,25" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>rfina</span>
+    </div>
+    <p class="text-[11px] text-gray-400 mt-1">100 kcal = R$ 0,10 de desconto</p>
+  </header>
+
+  <!-- TELAS DO APP -->
+  <main class="w-full max-w-md mx-auto px-4 flex-1 flex flex-col justify-center">
+
+    <!-- TELA 1: TREINO COM GPS -->
+    <div id="tab-atividade" class="flex flex-col gap-4">
+      <div class="bg-[#121216] border border-[#22222a] rounded-2xl p-6 text-center shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#84cc16] to-[#0284c7]"></div>
+        <span class="text-xs uppercase tracking-wider text-gray-400 font-semibold flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-dollar-sign text-[#84cc16]"></i> Desconto Acumulado
+        </span>
+        <div class="text-5xl font-black text-white mt-2 tracking-tight">
+          <span class="text-2xl text-[#84cc16] font-bold mr-1">R$</span><span id="valor-ganho">0,00</span>
+        </div>
+        <span class="text-xs text-[#84cc16] font-medium mt-1 block">Válido em lojas e academias parceiras</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-[#121216] border border-[#22222a] rounded-xl p-3 text-center">
+          <i class="fa-solid fa-fire text-[#84cc16] text-lg mb-1"></i>
+          <span class="text-[11px] text-gray-400 block">Calorias</span>
+          <span id="txt-calorias" class="text-xl font-bold text-white">0</span>
+          <span class="text-[9px] text-gray-500 block">kcal</span>
+        </div>
+        <div class="bg-[#121216] border border-[#22222a] rounded-xl p-3 text-center">
+          <i class="fa-solid fa-location-dot text-[#0284c7] text-lg mb-1"></i>
+          <span class="text-[11px] text-gray-400 block">Distância</span>
+          <span id="txt-distancia" class="text-xl font-bold text-white">0.00</span>
+          <span class="text-[9px] text-gray-500 block">km</span>
+        </div>
+        <div class="bg-[#121216] border border-[#22222a] rounded-xl p-3 text-center">
+          <i class="fa-solid fa-stopwatch text-gray-300 text-lg mb-1"></i>
+          <span class="text-[11px] text-gray-400 block">Tempo</span>
+          <span id="txt-tempo" class="text-xl font-bold text-white">00:00</span>
+          <span class="text-[9px] text-gray-500 block">min:seg</span>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-gray-400 flex items-center justify-center gap-2 py-1">
+        <div id="gps-dot" class="w-2.5 h-2.5 rounded-full bg-gray-600"></div>
+        <span id="gps-status">GPS Pronto para iniciar</span>
+      </div>
+
+      <div class="mt-2">
+        <button id="btn-iniciar" onclick="iniciarTreino()" class="w-full bg-[#84cc16] hover:bg-[#74be12] text-black font-extrabold text-base py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-[#84cc16]/20 transition-all active:scale-95">
+          <i class="fa-solid fa-play"></i> INICIAR ATIVIDADE
+        </button>
+        <div id="controles-ativos" class="hidden flex gap-3">
+          <button onclick="pausarTreino()" id="btn-pausar" class="flex-1 bg-[#1c1c24] text-white font-bold py-4 rounded-xl border border-gray-700">PAUSAR</button>
+          <button onclick="finalizarTreino()" class="flex-1 bg-red-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-red-600/20">FINALIZAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA 2: CARTEIRA & QR CODE -->
+    <div id="tab-carteira" class="hidden flex flex-col gap-4">
+      <div class="bg-[#121216] border border-[#22222a] rounded-2xl p-6 text-center shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#84cc16] to-[#0284c7]"></div>
+        <div class="flex justify-between items-center text-xs text-gray-400 mb-1">
+          <span>Saldo Total Disponível</span>
+          <span class="bg-[#1c1c24] text-[#84cc16] px-2 py-0.5 rounded-full font-mono text-[10px]">100 kcal = R$ 0,10</span>
+        </div>
+        <div class="text-5xl font-black text-white my-2">
+          <span class="text-2xl text-[#84cc16] mr-1">R$</span><span id="carteira-saldo">45,80</span>
+        </div>
+        <div class="border-t border-[#22222a] pt-2 mt-2 flex justify-between text-[11px] text-amber-400 font-semibold">
+          <span><i class="fa-regular fa-clock"></i> Validade do saldo:</span>
+          <span>Expira no último dia do mês</span>
+        </div>
+      </div>
+
+      <div class="bg-[#121216] border border-[#22222a] rounded-2xl p-5 flex flex-col gap-3">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-qrcode text-[#0284c7]"></i> Resgatar Desconto no Caixa
+        </h3>
+        <p class="text-xs text-gray-400">Digite o valor em Reais que quer abater da compra:</p>
+        <div class="flex gap-2">
+          <input type="number" id="input-desconto" value="10.00" class="flex-1 bg-[#1c1c24] border border-[#2c2c38] focus:border-[#84cc16] rounded-xl px-4 py-3 text-sm text-white font-mono outline-none">
+          <button onclick="gerarQrCode()" class="bg-[#84cc16] text-black font-extrabold text-xs px-4 py-3 rounded-xl shadow-md">GERAR QR</button>
+        </div>
+
+        <div id="area-qrcode" class="mt-2 pt-3 border-t border-[#22222a] flex flex-col items-center text-center gap-2">
+          <div class="p-3 bg-white rounded-2xl border-2 border-[#84cc16]">
+            <div class="w-36 h-36 bg-[#0a0a0c] rounded-xl flex flex-col items-center justify-center p-2 text-white">
+              <i class="fa-solid fa-qrcode text-5xl text-[#84cc16] mb-1"></i>
+              <span id="qr-codigo" class="text-[10px] font-mono text-[#0284c7] font-bold">ENDORFINA-7F8A</span>
+              <span id="qr-valor" class="text-[9px] text-gray-400">Desconto de R$ 10.00</span>
+            </div>
+          </div>
+          <span class="text-[11px] text-gray-400"><i class="fa-regular fa-clock text-[#0284c7]"></i> Válido por 15 minutos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA 3: LOJISTA PARCEIRO -->
+    <div id="tab-lojista" class="hidden flex flex-col gap-4">
+      <div class="bg-[#121216] border border-[#22222a] rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#84cc16] to-[#0284c7]"></div>
+        <div class="flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-store text-[#84cc16]"></i>
+          <span class="text-[10px] tracking-widest uppercase font-bold text-gray-400">PORTAL DO LOJISTA PARCEIRO</span>
+        </div>
+        <h2 class="text-xl font-black text-white">Validador de Caixa</h2>
+        <p class="text-xs text-gray-400 mt-1 mb-4">Leia o QR Code do cliente para abater o desconto</p>
+
+        <div class="flex flex-col gap-3">
+          <div>
+            <label class="text-[11px] font-semibold text-gray-300 block mb-1">CÓDIGO DO QR CODE</label>
+            <input type="text" id="input-lojista-qr" placeholder="Ex: ENDORFINA-7F8A" class="w-full bg-[#1c1c24] border border-[#2c2c38] focus:border-[#84cc16] rounded-xl px-4 py-3 text-sm text-white font-mono outline-none">
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-gray-300 block mb-1">VALOR TOTAL DA COMPRA (R$)</label>
+            <input type="number" id="input-lojista-valor" placeholder="0,00" class="w-full bg-[#1c1c24] border border-[#2c2c38] focus:border-[#0284c7] rounded-xl px-4 py-3 text-sm text-white font-mono outline-none">
+          </div>
+          <button onclick="validarDescontoLojista()" class="w-full bg-[#84cc16] hover:bg-[#74be12] text-black font-black text-sm py-4 rounded-xl flex items-center justify-center gap-2 mt-2 shadow-lg shadow-[#84cc16]/20">
+            <i class="fa-solid fa-check"></i> VALIDAR E APLICAR DESCONTO
+          </button>
+          <div id="lojista-msg" class="hidden p-3 rounded-xl text-xs font-bold text-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA 4: RANKING MENSAL -->
+    <div id="tab-ranking" class="hidden flex flex-col gap-3">
+      <div class="bg-[#121216] border border-[#22222a] rounded-2xl p-4 text-center">
+        <h2 class="text-base font-black text-white flex items-center justify-center gap-2">
+          <i class="fa-solid fa-trophy text-[#84cc16]"></i> Pódio Mensal de Atletas
+        </h2>
+        <p class="text-[11px] text-gray-400">Ciclo Atual (zera no fim do mês)</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center pt-2">
+        <div class="bg-[#121216] border border-[#22222a] rounded-2xl p-2.5 mt-3">
+          <span class="text-xl">🥈</span>
+          <span class="text-[11px] font-bold block truncate">Camila S.</span>
+          <span class="text-xs text-[#0284c7] font-black block mt-0.5">R$ 24,15</span>
+        </div>
+        <div class="bg-[#1c1c24] border-2 border-[#84cc16] rounded-2xl p-3 -mt-1 shadow-lg shadow-[#84cc16]/20">
+          <span class="text-2xl">🥇</span>
+          <span class="text-xs font-black block truncate text-[#84cc16]">Lucas A.</span>
+          <span class="text-xs text-[#84cc16] font-black block mt-0.5">R$ 28,40</span>
+        </div>
+        <div class="bg-[#121216] border border-[#22222a] rounded-2xl p-2.5 mt-4">
+          <span class="text-xl">🥉</span>
+          <span class="text-[11px] font-bold block truncate">Rodrigo F.</span>
+          <span class="text-xs text-amber-500 font-black block mt-0.5">R$ 21,90</span>
+        </div>
+      </div>
+
+      <div class="bg-[#121216] border border-[#22222a] rounded-2xl p-3 flex flex-col gap-2 mt-1">
+        <div class="flex justify-between items-center p-2 rounded-xl bg-[#1c1c24] border border-[#84cc16]/40">
+          <div class="flex items-center gap-2 text-xs font-bold text-[#84cc16]">
+            <span>#4</span> <span>Você (Atleta)</span>
+          </div>
+          <span class="text-xs font-bold text-[#84cc16]">R$ 18,50</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-[#121216]/95 border-t border-[#22222a] max-w-md mx-auto px-4 py-2 flex justify-around items-center z-50">
+    <button onclick="mudarTab('atividade')" id="nav-btn-atividade" class="flex flex-col items-center gap-1 text-[#84cc16]">
+      <i class="fa-solid fa-person-running text-lg"></i>
+      <span class="text-[10px] font-bold">Treinar</span>
+    </button>
+    <button onclick="mudarTab('carteira')" id="nav-btn-carteira" class="flex flex-col items-center gap-1 text-gray-400">
+      <i class="fa-solid fa-wallet text-lg"></i>
+      <span class="text-[10px]">Carteira</span>
+    </button>
+    <button onclick="mudarTab('ranking')" id="nav-btn-ranking" class="flex flex-col items-center gap-1 text-gray-400">
+      <i class="fa-solid fa-trophy text-lg"></i>
+      <span class="text-[10px]">Ranking</span>
+    </button>
+    <button onclick="mudarTab('lojista')" id="nav-btn-lojista" class="flex flex-col items-center gap-1 text-gray-400">
+      <i class="fa-solid fa-store text-lg"></i>
+      <span class="text-[10px]">Lojista</span>
+    </button>
+  </nav>
+
+  <script>
+    let ativo = false, pausado = false, segundos = 0, distancia = 0, calorias = 0, timer = null, watchId = null, ultLat = null, ultLng = null;
+
+    function mudarTab(tab) {
+      ['atividade', 'carteira', 'lojista', 'ranking'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        document.getElementById('nav-btn-' + t).className = 'flex flex-col items-center gap-1 text-gray-400';
+      });
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.getElementById('nav-btn-' + tab).className = 'flex flex-col items-center gap-1 text-[#84cc16] font-bold';
+    }
+
+    function calcDist(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    }
+
+    function iniciarTreino() {
+      ativo = true; pausado = false;
+      document.getElementById('btn-iniciar').classList.add('hidden');
+      document.getElementById('controles-ativos').classList.remove('hidden');
+      document.getElementById('gps-dot').className = 'w-2.5 h-2.5 rounded-full bg-[#84cc16] animate-pulse';
+      document.getElementById('gps-status').innerText = 'GPS Ativo rastreando...';
+
+      timer = setInterval(() => {
+        if (!pausado) {
+          segundos++;
+          let m = Math.floor(segundos / 60).toString().padStart(2, '0');
+          let s = (segundos % 60).toString().padStart(2, '0');
+          document.getElementById('txt-tempo').innerText = `${m}:${s}`;
+          
+          calorias = Math.max(Math.round(distancia * 68), Math.round((segundos / 60) * 7.5));
+          document.getElementById('txt-calorias').innerText = calorias;
+          document.getElementById('valor-ganho').innerText = (calorias * 0.001).toFixed(2).replace('.', ',');
+        }
+      }, 1000);
+
+      if (navigator.geolocation) {
+        watchId = navigator.geolocation.watchPosition(pos => {
+          if (pos.coords.accuracy > 30) return;
+          if (ultLat !== null && ultLng !== null) {
+            let d = calcDist(ultLat, ultLng, pos.coords.latitude, pos.coords.longitude);
+            if (d > 0.003 && d < 0.2) {
+              distancia += d;
+              document.getElementById('txt-distancia').innerText = distancia.toFixed(2);
+            }
+          }
+          ultLat = pos.coords.latitude; ultLng = pos.coords.longitude;
+        }, null, { enableHighAccuracy: true });
+      }
+    }
+
+    function pausarTreino() {
+      pausado = !pausado;
+      document.getElementById('btn-pausar').innerText = pausado ? 'RETOMAR' : 'PAUSAR';
+    }
+
+    function finalizarTreino() {
+      clearInterval(timer);
+      if (watchId) navigator.geolocation.clearWatch(watchId);
+      ativo = false;
+      document.getElementById('btn-iniciar').classList.remove('hidden');
+      document.getElementById('controles-ativos').classList.add('hidden');
+      document.getElementById('gps-dot').className = 'w-2.5 h-2.5 rounded-full bg-gray-600';
+      document.getElementById('gps-status').innerText = 'Atividade concluída com sucesso!';
+      
+      fetch('/api/endorfina/atividade', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id_pessoa: '1', calorias, distancia_km: distancia, duracao_segundos: segundos })
+      });
+    }
+
+    function gerarQrCode() {
+      let v = document.getElementById('input-desconto').value || '10.00';
+      fetch('/api/endorfina/qrcode/gerar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id_pessoa: '1', valor_desconto_reais: Number(v) })
+      }).then(r => r.json()).then(d => {
+        if (d.sucesso) {
+          document.getElementById('qr-codigo').innerText = d.codigo_qr;
+          document.getElementById('qr-valor').innerText = 'Desconto de R$ ' + d.valor_reais;
+        }
+      });
+    }
+
+    function validarDescontoLojista() {
+      let cod = document.getElementById('input-lojista-qr').value;
+      if (!cod) return;
+      fetch('/api/endorfina/qrcode/validar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codigo_qr: cod, id_lojista: '1' })
+      }).then(r => r.json()).then(d => {
+        let msg = document.getElementById('lojista-msg');
+        msg.classList.remove('hidden');
+        if (d.sucesso) {
+          msg.className = 'p-3 rounded-xl text-xs font-bold text-center mt-2 bg-emerald-950/60 border border-[#84cc16] text-[#84cc16]';
+          msg.innerText = '✓ DESCONTO DE R$ APLICADO COM SUCESSO NO CAIXA!';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
