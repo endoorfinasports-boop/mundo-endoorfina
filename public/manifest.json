@@ -1,3 +1,4 @@
+
 {
   "name": "Mundo Endoorfina",
   "short_name": "Endoorfina",
@@ -9,13 +10,13 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/file_1798470338335.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/file_1798470344853.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
